@@ -31,10 +31,10 @@
     <!-- 登录表单 -->
     <div class="max-w-md mx-auto px-4 pt-16">
         <div class="bg-white custom-shadow p-6 rounded-2xl">
-            <h2 class="text-2xl font-bold mb-6">登录Z时代</h2>
+            <h2 class="text-2xl font-bold mb-6">登录Tblog</h2>
             <form class="space-y-4">
                 <div>
-                    <span style="color: green">
+                    <span style="color: red">
                         ${msg}
                     </span>
                     <%
@@ -52,7 +52,7 @@
                            class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
                 </div>
                 <button type="submit" class="w-full bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition-colors">登录</button>
-                <p class="text-center text-sm text-gray-600">还没有账号？<a href="register.jsp" class="text-blue-500 hover:underline">立即注册</a></p>
+                <p class="text-center text-sm text-gray-600">还没有账号？<a href="/tproject/register.jsp" class="text-blue-500 hover:underline">立即注册</a></p>
             </form>
         </div>
     </div>

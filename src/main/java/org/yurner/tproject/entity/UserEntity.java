@@ -16,6 +16,4 @@ public class UserEntity{
     private String avatarUrl;
     private String bio;
     private Date createdAt;
-    // 其他属性...
-    // 构造方法、getter和setter...
 }

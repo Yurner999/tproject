@@ -1,6 +1,5 @@
-package org.yurner.tproject.controller;
+package org.yurner.tproject.controller.user;
 
-import cn.hutool.db.Session;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -9,9 +8,9 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.yurner.tproject.entity.UserEntity;
 import org.yurner.tproject.service.impl.UserServiceImpl;
+import org.yurner.tproject.utils.JspPageUtils;
 
 import java.io.IOException;
-import java.net.URLEncoder;
 import java.sql.SQLException;
 
 /**
@@ -38,27 +37,27 @@ public class UserRegisterController extends HttpServlet {
 
         //校验数据
         if(username == null || username.trim().isEmpty()){
-            gotoRegister(request, response, "用户名不能为空");
+            JspPageUtils.gotoPage(request, response, "用户名不能为空", "/register.jsp");
             return;
         }
 
         //使用正则表达式匹配邮箱
         String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
         if (!email.matches(emailRegex)) {
-            gotoRegister(request, response, "邮箱格式不正确");
+            JspPageUtils.gotoPage(request, response, "邮箱格式不正确", "/register.jsp");
             return;
         }
 
         // 密码校验：必须6位以上且要字母数字混合
         String passwordRegex = "^(?=.*[a-zA-Z])(?=.*\\d)[a-zA-Z\\d]{6,}$";
         if (!password.matches(passwordRegex)) {
-            gotoRegister(request, response, "密码必须6位以上且包含字母数字");
+            JspPageUtils.gotoPage(request, response, "密码必须6位以上且包含字母数字", "/register.jsp");
             return;
         }
 
         // 确认密码一致性校验
         if (!password.equals(confirmPassword)) {
-            gotoRegister(request, response, "两次密码不一致！");
+            JspPageUtils.gotoPage(request, response, "两次密码不一致！", "/register.jsp");
             return;
         }
 
@@ -72,18 +71,11 @@ public class UserRegisterController extends HttpServlet {
         try {
             userService.register(userEntity);
             HttpSession session = request.getSession();
-            session.setAttribute("msg", "注册成功");
-            response.sendRedirect("/tproject/login.jsp?msg=");
+            JspPageUtils.gotoPage(request, response, "注册成功", "/login.jsp");
         } catch (SQLException e) {
-            gotoRegister(request, response, "用户名或邮箱已存在！");
+            JspPageUtils.gotoPage(request, response, "用户名或邮箱已存在！","/register.jsp");
         } catch (Exception e) {
-            gotoRegister(request, response, "注册失败!");
+            JspPageUtils.gotoPage(request, response, "注册失败","/register.jsp");
         }
-    }
-
-    // 跳转回注册页面，并显示错误信息
-    private static void gotoRegister(HttpServletRequest request, HttpServletResponse response, String msg) throws ServletException, IOException {
-        request.setAttribute("msg", msg);
-        request.getRequestDispatcher("/register.jsp").forward(request, response);
     }
 }

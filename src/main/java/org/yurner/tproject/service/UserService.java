@@ -9,5 +9,13 @@ import java.sql.SQLException;
  */
 public interface UserService {
 
+    /**
+     *用户注册
+     */
     void register(UserEntity user) throws SQLException;
+
+    /**
+     *用户登录
+     */
+    UserEntity login(String usernameOrEmail, String password) throws SQLException;
 }

@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -58,7 +59,7 @@
                            class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
                 </div>
                 <button type="submit" class="w-full bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition-colors">注册</button>
-                <p class="text-center text-sm text-gray-600">已有账号？<a href="login.jsp" class="text-blue-500 hover:underline">立即登录</a></p>
+                <p class="text-center text-sm text-gray-600">已有账号？<a href="/tproject/login.jsp" class="text-blue-500 hover:underline">立即登录</a></p>
             </form>
         </div>
     </div>
