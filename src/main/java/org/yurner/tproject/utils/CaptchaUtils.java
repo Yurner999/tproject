@@ -5,14 +5,12 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 
 /**
  * 验证码生成工具类
  */
-public class CaptchaUtil {
+public class CaptchaUtils {
 
     private static final String CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
     private static final String[] FONT_NAMES = {"Arial", "Helvetica", "Times New Roman", "Georgia", "Courier New"};

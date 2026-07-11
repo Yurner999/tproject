@@ -62,7 +62,7 @@
     <!-- 底部移动端导航 -->
     <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 lg:hidden">
         <div class="flex items-center justify-around py-3">
-            <a href="index.jsp" class="text-gray-600 hover:text-black transition-colors">
+            <a href="WEB-INF/index.jsp" class="text-gray-600 hover:text-black transition-colors">
                 <i class="fas fa-home text-xl"></i>
             </a>
             <a href="explore.jsp" class="text-gray-600 hover:text-black transition-colors">

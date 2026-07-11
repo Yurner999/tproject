@@ -14,7 +14,7 @@ CREATE TABLE `tweet` (
                          `user_id` bigint NOT NULL COMMENT '发布用户ID（外键关联user.id）',
                          `content` text NOT NULL COMMENT '推文内容',
                          `media_urls` varchar(1000) DEFAULT '' COMMENT '媒体资源URL（JSON数组格式）',
-                         `like_count` int NOT NULL DEFAULT 0 COMMENT '点赞数',
+                         `likes_count` int NOT NULL DEFAULT 0 COMMENT '点赞数',
                          `comment_count` int NOT NULL DEFAULT 0 COMMENT '评论数',
                          `retweet_count` int NOT NULL DEFAULT 0 COMMENT '转发数',
                          `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发布时间',

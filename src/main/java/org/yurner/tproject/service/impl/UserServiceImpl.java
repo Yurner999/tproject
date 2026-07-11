@@ -10,6 +10,8 @@ import org.yurner.tproject.service.UserService;
 import java.sql.SQLException;
 
 public class UserServiceImpl implements UserService {
+    //用户数据访问对象
+    private UserDaoImpl userDao = new UserDaoImpl();
 
     /**
      *用户登录的实现
@@ -17,8 +19,6 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserEntity login(String usernameOrEmail, String password){
         //去数据库查用户
-        UserDaoImpl userDao = new UserDaoImpl();
-
         String md5 = SecureUtil.md5(password);
         UserEntity userEntity = userDao.getEmailAndPassword(usernameOrEmail, md5);
         return userEntity;
@@ -29,7 +29,6 @@ public class UserServiceImpl implements UserService {
      */
     @Override
     public void register(UserEntity user) throws SQLException {
-        UserDaoImpl userDao = new UserDaoImpl();
 
         //数据再加工
         String password = user.getPassword();

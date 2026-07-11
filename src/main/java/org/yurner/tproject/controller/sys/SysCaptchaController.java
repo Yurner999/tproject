@@ -6,7 +6,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import org.yurner.tproject.utils.CaptchaUtil;
+import org.yurner.tproject.utils.CaptchaUtils;
 
 import java.io.IOException;
 
@@ -26,13 +26,13 @@ public class SysCaptchaController extends HttpServlet {
         response.setDateHeader("Expires", 0);
 
         // 生成验证码
-        String code = CaptchaUtil.generateCode();
+        String code = CaptchaUtils.generateCode();
 
         // 将验证码存入session
         HttpSession session = request.getSession();
         session.setAttribute("captcha", code);
 
         // 生成图片并输出
-        CaptchaUtil.generateImage(code, response.getOutputStream());
+        CaptchaUtils.generateImage(code, response.getOutputStream());
     }
 }

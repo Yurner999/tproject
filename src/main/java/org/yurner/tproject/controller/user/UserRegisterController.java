@@ -18,6 +18,8 @@ import java.sql.SQLException;
  */
 @WebServlet("/user/register")
 public class UserRegisterController extends HttpServlet {
+    // 注入用户服务
+    private UserServiceImpl userService = new UserServiceImpl();
 
     @Override
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException {
@@ -63,7 +65,6 @@ public class UserRegisterController extends HttpServlet {
 
 
         //保存数据到数据库,先封装到JavaBean中方便传参
-        UserServiceImpl userService = new UserServiceImpl();
         UserEntity userEntity = new UserEntity();
         userEntity.setUsername(username);
         userEntity.setEmail(email);

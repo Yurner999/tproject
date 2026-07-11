@@ -28,16 +28,16 @@
                         <h3 class="text-xl font-bold mb-4">热门分类</h3>
                         <div class="space-y-3">
                             <div class="hover-bg p-2 rounded-lg cursor-pointer">
-                                <p class="font-medium">科技</p>
+                                <p class="font-medium">Python</p>
+                                <p class="text-sm text-gray-600">15.1 活跃话题</p>
+                            </div>
+                            <div class="hover-bg p-2 rounded-lg cursor-pointer">
+                                <p class="font-medium">Java</p>
                                 <p class="text-sm text-gray-600">12.3K 活跃话题</p>
                             </div>
                             <div class="hover-bg p-2 rounded-lg cursor-pointer">
-                                <p class="font-medium">设计</p>
+                                <p class="font-medium">C++</p>
                                 <p class="text-sm text-gray-600">8.7K 活跃话题</p>
-                            </div>
-                            <div class="hover-bg p-2 rounded-lg cursor-pointer">
-                                <p class="font-medium">生活</p>
-                                <p class="text-sm text-gray-600">15.1K 活跃话题</p>
                             </div>
                         </div>
                     </div>
@@ -68,7 +68,7 @@
     <!-- 底部移动端导航 -->
     <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 lg:hidden">
         <div class="flex items-center justify-around py-3">
-            <a href="index.jsp" class="text-gray-600 hover:text-black transition-colors">
+            <a href="WEB-INF/index.jsp" class="text-gray-600 hover:text-black transition-colors">
                 <i class="fas fa-home text-xl"></i>
             </a>
             <a href="explore.html" class="text-gray-600 hover:text-black transition-colors">

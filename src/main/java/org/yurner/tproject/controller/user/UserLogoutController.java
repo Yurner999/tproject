@@ -30,6 +30,6 @@ public class UserLogoutController extends HttpServlet {
         session.removeAttribute("userLogin");
 
         //重定向到登录页面
-        resp.sendRedirect("/tproject/index.jsp");
+        resp.sendRedirect("/tproject/index.html");
     }
 }

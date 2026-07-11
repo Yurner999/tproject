@@ -18,12 +18,12 @@
                     <span class="text-xl font-bold"></span>
                 </div>
                 <div class="hidden md:flex space-x-6">
-                    <a href="index.html" class="text-gray-600 hover:text-black transition-colors">首页</a>
-                    <a href="explore.jsp" class="text-gray-600 hover:text-black transition-colors">探索</a>
+                    <a href="/tproject/index.html" class="text-gray-600 hover:text-black transition-colors">首页</a>
+                    <a href="/tproject/explore.jsp" class="text-gray-600 hover:text-black transition-colors">探索</a>
                     <c:if test="${not empty userLogin}">
-                        <a href="notifications.jsp" class="text-gray-600 hover:text-black transition-colors">通知</a>
-                        <a href="messages.jsp" class="text-gray-600 hover:text-black transition-colors">消息</a>
-                        <a href="profile.jsp" class="text-gray-600 hover:text-black transition-colors">个人资料</a>
+                        <a href="/tproject/notifications.jsp" class="text-gray-600 hover:text-black transition-colors">通知</a>
+                        <a href="/tproject/messages.jsp" class="text-gray-600 hover:text-black transition-colors">消息</a>
+                        <a href="/tproject/profile.jsp" class="text-gray-600 hover:text-black transition-colors">个人资料</a>
                     </c:if>
                 </div>
             </div>
@@ -40,16 +40,16 @@
                     </a>
                 </c:if>
                 <c:if test="${empty userLogin}">
-                    <a href="login.jsp"
+                    <a href="/tproject/login.jsp"
                        class="bg-black text-white px-6 py-2 rounded-full hover:bg-gray-800 transition-colors">
                         登录
                     </a>
-                    <a href="register.jsp"
+                    <a href="/tproject/register.jsp"
                        class="bg-gray-100 text-gray-900 px-6 py-2 rounded-full hover:bg-gray-200 transition-colors">
                         注册
                     </a>
                 </c:if>
-                <a href="profile.jsp" class="w-8 h-8 bg-gray-300 rounded-full"></a>
+                <a href="/tproject/profile.jsp" class="w-8 h-8 bg-gray-300 rounded-full"></a>
                 <span>
                     ${userLogin.username}
                 </span>
